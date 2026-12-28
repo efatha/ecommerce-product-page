@@ -1062,3 +1062,79 @@ p{
     left: 180px;
   }
 }
+
+/* Desktop only: keep the badge on the cart icon, and lay out the empty cart. */
+@media (min-width: 679px) {
+  .cart-holder,
+  .cart,
+  .count1 {
+    cursor: pointer;
+  }
+
+  .cart-holder {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 20px;
+  }
+
+  .cart {
+    margin: 0;
+  }
+
+  .count1 {
+    position: absolute;
+    top: -7px;
+    right: -9px;
+    left: auto;
+    margin: 0;
+    width: 18px;
+    height: 14px;
+    border-radius: 8px;
+    font-size: 11px;
+    z-index: 2;
+  }
+
+  #myCart.is-empty {
+    flex-direction: column;
+  }
+
+  #myCart .closeCart {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    width: 28px;
+    height: 28px;
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: transparent;
+    box-shadow: none;
+    opacity: 1;
+    color: var(--efa-dark-grayish-blue);
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  #myCart.is-empty .headCart {
+    width: 100%;
+    margin: 0;
+    padding: 20px 24px 16px;
+    border-bottom: 1px solid var(--efa-light-grayish-blue);
+    box-sizing: border-box;
+  }
+
+  #myCart.is-empty .Cart-Result {
+    position: static;
+    top: auto;
+    flex: 1;
+    width: 100%;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 700;
+  }
+}
