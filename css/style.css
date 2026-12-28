@@ -745,14 +745,15 @@ p{
     width: 100%;
     height: auto;
     display: block;
+    margin-top: 16px;
   }
 
   #previous,
   #next {
     position: absolute;
-    top: calc(50vw - 20px);
-    width: 40px;
-    height: 40px;
+    top: calc(50vw - 8px);
+    width: 48px;
+    height: 48px;
     padding: 0;
     margin: 0;
     border: none;
@@ -777,14 +778,14 @@ p{
   }
 
   /* The SVGs are 12x18 and 13x18 with no viewBox, so the chevron stays
-     at those coordinates when the circle is enlarged to 40px. Shift the
-     path so the icon sits in the center of the white circle. */
+     at those coordinates when the circle is enlarged. Shift the path so
+     the icon sits in the center of the white circle. */
   #previous path {
-    transform: translate(13px, 11px);
+    transform: translate(17px, 15px);
   }
 
   #next path {
-    transform: translate(14px, 11px);
+    transform: translate(18px, 15px);
   }
 
   aside {
@@ -923,6 +924,7 @@ p{
     width: 22px;
     height: 20px;
     flex: 0 0 22px;
+    cursor: pointer;
   }
 
   .cart {
@@ -951,12 +953,14 @@ p{
   #myCart {
     position: absolute;
     z-index: 6;
-    top: 88px;
+    top: 104px;
     left: 16px;
     right: 16px;
     width: auto;
     height: auto;
-    min-height: 0;
+    min-height: calc(100vw - 104px);
+    max-height: calc(100vw - 88px);
+    overflow: auto;
     padding: 20px 0 24px;
     flex-direction: column;
     align-items: stretch;
@@ -1006,6 +1010,7 @@ p{
 
   #myCart a {
     display: block;
+    margin-top: auto;
     padding: 0 24px;
   }
 
@@ -1037,7 +1042,7 @@ p{
   }
 
   #myCart.is-empty {
-    min-height: 220px;
+    min-height: calc(100vw - 104px);
   }
 
   #myCart.is-empty .Cart-Result {

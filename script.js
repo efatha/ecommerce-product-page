@@ -48,7 +48,7 @@ countDisplay1.style.display="flex";
  });
 
  // Display elements in the cart session
- const carte = document.querySelector(".cart");
+ const carte = document.querySelector(".cart-holder") || document.querySelector(".cart");
  carte.addEventListener('click', cart1);
  const product = document.getElementById("currentPrice").innerText;
  function cart1() {
