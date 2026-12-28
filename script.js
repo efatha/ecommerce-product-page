@@ -58,6 +58,7 @@ countDisplay1.style.display="flex";
    var result = product * count; 
 
    if (count > 0) {
+     text.classList.remove("is-empty");
      text.innerHTML = `   
         <h3 class="headCart">Cart</h3>
         <div class="Cart-Result"><img src="${mainImage.src}" class="img-in-cart">${title}<br>$${product} × ${count} $${result}
@@ -66,12 +67,20 @@ countDisplay1.style.display="flex";
         <a href="https://buy.stripe.com/test_fZufZg3acevW4cw2tI97G01"><button type="button" class="checkout">Checkout</button><//a>
      `;
    } else {
+     text.classList.add("is-empty");
      text.innerHTML = `
         <h3 class="headCart">Cart</h3>
-        <div class="Cart-Result">Your cart is empty</div>
+        <button type="button" class="closeCart" aria-label="Close cart">&times;</button>
+        <div class="Cart-Result">Your cart is empty.</div>
      `;
    }
    text.style.display = "flex"; // Ensure the display style is applied
+  const closeCart = text.querySelector('.closeCart');
+  if (closeCart) {
+    closeCart.addEventListener('click', () => {
+      text.style.display = 'none';
+    });
+  }
   const deleteIcon = text.querySelector('.delete');
   if (deleteIcon) {
     deleteIcon.addEventListener('click', () => {
@@ -79,10 +88,18 @@ countDisplay1.style.display="flex";
       count1 = 0;
       updateCount();
       countDisplay1.style.display = 'none';
+      text.classList.add("is-empty");
       text.innerHTML = `
          <h3 class="headCart">Cart</h3>
-         <div class="Cart-Result">Your cart is empty</div>
+         <button type="button" class="closeCart" aria-label="Close cart">&times;</button>
+         <div class="Cart-Result">Your cart is empty.</div>
       `;
+      const emptyClose = text.querySelector('.closeCart');
+      if (emptyClose) {
+        emptyClose.addEventListener('click', () => {
+          text.style.display = 'none';
+        });
+      }
     });
   }
 }

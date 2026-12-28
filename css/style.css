@@ -716,3 +716,349 @@ p{
         bottom:10px;
       }
 }
+}
+
+/* Mobile fit: keep the rules above, and override only the phone layout.
+   The arrow offsets (right:-130%, left:-195%, and the later left values)
+   were meant to park the chevrons on opposite sides of the image, but those
+   percentages drift with screen width and clip the phone edges.
+   aside top: 400/470/600/700 was a fixed guess for where the image ends;
+   because the image height follows the screen width, that guess leaves a gap
+   between the image and the product text on many phones. */
+@media (max-width: 678px) {
+  body {
+    background-color: var(--efa-white);
+  }
+
+  main {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .product1 {
+    position: relative;
+    left: auto;
+    z-index: 0;
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  #previous,
+  #next {
+    position: absolute;
+    top: calc(50vw - 20px);
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    margin: 0;
+    border: none;
+    border-radius: 50%;
+    background-color: var(--efa-white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: none;
+    z-index: 2;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
+  }
+
+  #previous {
+    left: 16px;
+    right: auto;
+  }
+
+  #next {
+    left: auto;
+    right: 16px;
+  }
+
+  /* The SVGs are 12x18 and 13x18 with no viewBox, so the chevron stays
+     at those coordinates when the circle is enlarged to 40px. Shift the
+     path so the icon sits in the center of the white circle. */
+  #previous path {
+    transform: translate(13px, 11px);
+  }
+
+  #next path {
+    transform: translate(14px, 11px);
+  }
+
+  aside {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 100%;
+    padding: 24px 24px 24px;
+    box-sizing: border-box;
+  }
+
+  aside h1,
+  aside p {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  aside p {
+    margin-top: 16px;
+    line-height: 1.6;
+  }
+
+  aside .row {
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 24px;
+    padding-bottom: 0;
+    margin-top: 0;
+  }
+
+  aside .price {
+    right: 0;
+    align-items: center;
+  }
+
+  aside .percentage {
+    margin-top: 0;
+    margin-left: 16px;
+    bottom: 0;
+  }
+
+  aside .oldPrice {
+    padding-top: 0;
+    bottom: 0;
+  }
+
+  aside .counter {
+    width: 100%;
+    align-items: stretch;
+  }
+
+  aside .counter-container,
+  aside button {
+    width: 100%;
+    margin-right: 0;
+  }
+
+  aside .counter-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    bottom: 0;
+    height: 56px;
+    margin-top: 24px;
+    padding: 0 24px;
+    box-sizing: border-box;
+  }
+
+  aside .increase,
+  aside .decrease {
+    margin: 0;
+    padding: 0;
+    width: 16px;
+    height: 16px;
+  }
+
+  aside .count {
+    padding-top: 0;
+    height: auto;
+  }
+
+  aside button {
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 0 16px;
+  }
+
+  aside .cartfoot,
+  aside .cartfoot path {
+    fill: var(--efa-black);
+  }
+
+  aside .cartfoot {
+    width: 22px;
+    height: 20px;
+    flex: 0 0 22px;
+    margin: 0;
+    bottom: 0;
+  }
+
+  aside .addToCart {
+    margin: 0;
+    bottom: 0;
+  }
+
+  .attribution {
+    position: relative;
+    top: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+    width: 100%;
+    padding: 28px 24px 32px;
+    text-align: center;
+  }
+
+  .attribution a {
+    left: 0;
+    bottom: 0;
+  }
+
+  .cart-holder {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    left: 90px;
+    bottom: 10px;
+    width: 22px;
+    height: 20px;
+    flex: 0 0 22px;
+  }
+
+  .cart {
+    position: relative;
+    left: 0;
+    bottom: 0;
+    flex: 0 0 22px;
+    width: 22px;
+    min-width: 22px;
+    height: 20px;
+  }
+
+  .count1 {
+    position: absolute;
+    top: -7px;
+    right: -7px;
+    left: auto;
+    width: 18px;
+    height: 14px;
+    border-radius: 8px;
+    font-size: 10px;
+    line-height: 1;
+    z-index: 3;
+  }
+
+  #myCart {
+    position: absolute;
+    z-index: 6;
+    top: 88px;
+    left: 16px;
+    right: 16px;
+    width: auto;
+    height: auto;
+    min-height: 0;
+    padding: 20px 0 24px;
+    flex-direction: column;
+    align-items: stretch;
+    box-sizing: border-box;
+  }
+
+  #myCart .headCart {
+    padding: 0 24px 16px;
+    margin: 0;
+    border-bottom: 1px solid var(--efa-light-grayish-blue);
+    font-size: 16px;
+  }
+
+  #myCart .Cart-Result {
+    position: static;
+    top: auto;
+    right: auto;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+    width: auto;
+    padding: 20px 24px;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.4;
+  }
+
+  #myCart .img-in-cart {
+    width: 50px;
+    height: 50px;
+    margin: 0;
+    bottom: 0;
+    border-radius: 4px;
+    object-fit: cover;
+    flex: 0 0 50px;
+  }
+
+  #myCart .delete {
+    position: static;
+    width: 14px;
+    height: 16px;
+    right: auto;
+    margin-left: auto;
+    flex: 0 0 14px;
+  }
+
+  #myCart a {
+    display: block;
+    padding: 0 24px;
+  }
+
+  #myCart .checkout {
+    position: static;
+    top: auto;
+    left: auto;
+    width: 100%;
+    height: 50px;
+    margin: 0;
+  }
+
+  #myCart .closeCart {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    width: 28px;
+    height: 28px;
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: transparent;
+    box-shadow: none;
+    opacity: 1;
+    color: var(--efa-dark-grayish-blue);
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  #myCart.is-empty {
+    min-height: 220px;
+  }
+
+  #myCart.is-empty .Cart-Result {
+    flex: 1;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    min-height: 140px;
+    padding: 24px;
+    font-weight: 700;
+  }
+}
+
+@media (min-width: 430px) and (max-width: 590px) {
+  .cart-holder {
+    left: 130px;
+  }
+}
+
+@media (min-width: 591px) and (max-width: 678px) {
+  .cart-holder {
+    left: 180px;
+  }
+}
