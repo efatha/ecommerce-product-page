@@ -252,7 +252,7 @@ img,footer{
     bottom:20px;
    }
 }
-@media (max-width:678px){
+@media (max-width:960px){
     *{
         margin: 0;
         padding: 0;
@@ -267,7 +267,7 @@ img,footer{
     padding-top: 35px;
     margin: auto;
     width: 100%;
-    max-width: 678px;
+    max-width: 960px;
     transition: all ease-in 1s;
 
   }
@@ -725,9 +725,50 @@ p{
    aside top: 400/470/600/700 was a fixed guess for where the image ends;
    because the image height follows the screen width, that guess leaves a gap
    between the image and the product text on many phones. */
-@media (max-width: 678px) {
+@media (max-width: 960px) {
   body {
     background-color: var(--efa-white);
+  }
+
+  header {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 16px 24px 16px 20px;
+    box-sizing: border-box;
+  }
+
+  .icon-menu {
+    position: absolute;
+    left: 20px;
+    top: 24px;
+    transform: none;
+    height: 30px;
+    width: 40px;
+  }
+
+  .sneakers {
+    position: static;
+    left: auto;
+    margin-right: auto;
+    margin-left: 56px;
+  }
+
+  .avatar-bucket {
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+    gap: 20px;
+  }
+
+  .profile {
+    position: static;
+    left: auto;
+    bottom: auto;
+    width: 40px;
+    height: 40px;
   }
 
   main {
@@ -745,13 +786,13 @@ p{
     width: 100%;
     height: auto;
     display: block;
-    margin-top: 16px;
+    margin-top: 0;
   }
 
   #previous,
   #next {
     position: absolute;
-    top: calc(50vw - 8px);
+    top: calc(50vw - 24px);
     width: 48px;
     height: 48px;
     padding: 0;
@@ -919,8 +960,8 @@ p{
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    left: 90px;
-    bottom: 10px;
+    left: auto;
+    bottom: auto;
     width: 22px;
     height: 20px;
     flex: 0 0 22px;
@@ -953,15 +994,17 @@ p{
   #myCart {
     position: absolute;
     z-index: 6;
-    top: 104px;
-    left: 16px;
-    right: 16px;
-    width: auto;
+    top: 80px;
+    left: 50%;
+    right: auto;
+    width: calc(100% - 32px);
+    max-width: 420px;
+    transform: translateX(-50%);
     height: auto;
-    min-height: calc(100vw - 104px);
-    max-height: calc(100vw - 88px);
+    min-height: 0;
+    max-height: calc(100vw - 96px);
     overflow: auto;
-    padding: 20px 0 24px;
+    padding: 24px 0;
     flex-direction: column;
     align-items: stretch;
     box-sizing: border-box;
@@ -1010,7 +1053,7 @@ p{
 
   #myCart a {
     display: block;
-    margin-top: auto;
+    margin-top: 0;
     padding: 0 24px;
   }
 
@@ -1042,7 +1085,7 @@ p{
   }
 
   #myCart.is-empty {
-    min-height: calc(100vw - 104px);
+    min-height: 240px;
   }
 
   #myCart.is-empty .Cart-Result {
@@ -1058,18 +1101,18 @@ p{
 
 @media (min-width: 430px) and (max-width: 590px) {
   .cart-holder {
-    left: 130px;
+    left: auto;
   }
 }
 
-@media (min-width: 591px) and (max-width: 678px) {
+@media (min-width: 591px) and (max-width: 960px) {
   .cart-holder {
-    left: 180px;
+    left: auto;
   }
 }
 
 /* Desktop only: keep the badge on the cart icon, and lay out the empty cart. */
-@media (min-width: 679px) {
+@media (min-width: 961px) {
   .cart-holder,
   .cart,
   .count1 {
